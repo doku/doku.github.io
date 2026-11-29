@@ -1,0 +1,22 @@
+<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 320 190" width="100%" xmlns="http://www.w3.org/2000/svg">
+<g stroke="#16A36A" stroke-width="1.6" fill="none">
+<path d="M160 44 L72 112 M160 44 L248 112 M72 112 L160 155 M248 112 L160 155 M72 112 L248 112"/>
+<path d="M155 49 L160 43 L165 49 M77 106 L71 113 L81 114 M242 106 L249 113 L239 114"/>
+</g>
+<g fill="#16A36A" fill-opacity=".15" stroke="#16A36A">
+<rect x="103" y="7" width="114" height="38" rx="7"/>
+<rect x="12" y="104" width="120" height="42" rx="7"/>
+<rect x="188" y="104" width="120" height="42" rx="7"/>
+<rect x="103" y="151" width="114" height="35" rx="7"/>
+</g>
+<g fill="currentColor" text-anchor="middle" font-size="9">
+<text x="160" y="22">Organization A</text>
+<text x="160" y="34">AI research</text>
+<text x="72" y="120">Organization B</text>
+<text x="72" y="133">Independent AI</text>
+<text x="248" y="120">Organization C</text>
+<text x="248" y="133">Human + AI</text>
+<text x="160" y="165">Shared knowledge</text>
+<text x="160" y="177">and verification</text>
+</g>
+</svg>

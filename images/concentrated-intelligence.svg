@@ -1,0 +1,13 @@
+<svg font-family="-apple-system-body, ui-sans-serif, -apple-system, system-ui, "Segoe UI", Helvetica, "Apple Color Emoji", Arial, sans-serif, "Segoe UI Emoji", "Segoe UI Symbol" font-weight="400" data-d-component="svg" fill="currentColor" style="color:rgb(13, 13, 13)" viewBox="0 0 320 178" width="100%" xmlns="http://www.w3.org/2000/svg">
+<rect x="91" y="12" width="138" height="42" rx="8" fill="#DC6B6B" fill-opacity=".16" stroke="#DC6B6B"/>
+<text x="160" y="29" fill="currentColor" font-size="10" text-anchor="middle">AI research</text>
+<text x="160" y="42" fill="currentColor" font-size="9" text-anchor="middle">organization A</text>
+<path d="M160 54 V75" stroke="#DC6B6B" stroke-width="1.8"/>
+<path d="M155 69 L160 76 L165 69" stroke="#DC6B6B" fill="none"/>
+<rect x="91" y="78" width="138" height="36" rx="7" fill="#DC6B6B" fill-opacity=".12" stroke="#DC6B6B"/>
+<text x="160" y="100" fill="currentColor" font-size="10" text-anchor="middle">Internal discoveries</text>
+<path d="M160 114 V134 H247 V32 H230" stroke="#DC6B6B" stroke-width="1.8" fill="none"/>
+<path d="M236 27 L229 32 L236 37" stroke="#DC6B6B" fill="none"/>
+<text x="160" y="153" fill="currentColor" font-size="10" text-anchor="middle">Reinforcement stays internal</text>
+<text x="160" y="168" fill="#DC6B6B" font-size="9" text-anchor="middle">External ecosystem excluded</text>
+</svg>
