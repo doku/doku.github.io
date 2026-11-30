@@ -208,7 +208,7 @@
 &lt;p&gt;You don’t need to be a professional designer to recognize that a mechanic feels&amp;nbsp;wrong.&lt;/p&gt;
 &lt;p&gt;You just need to be someone who cares about the experience and can help make it&amp;nbsp;better.&lt;/p&gt;
 &lt;p&gt;Perhaps the next generation of game studios won’t be organized around people who build games, but around communities of people who collectively decide what those games should&amp;nbsp;be.&lt;/p&gt;</content><category term="Ideas"/><category term="game-development"/><category term="ai"/><category term="cooperative"/><category term="game-design"/><category term="future"/></entry><entry><title>The Runaway Singularity: The Day AI Stops Including Us</title><link href="https://jasonwang.us/the-runaway-singularity-the-day-ai-stops-including-us.html" rel="alternate"/><published>2026-10-21T10:00:00+08:00</published><updated>2026-10-21T10:00:00+08:00</updated><author><name>Jason Wang</name></author><id>tag:jasonwang.us,2026-10-21:/the-runaway-singularity-the-day-ai-stops-including-us.html</id><summary type="html">&lt;p&gt;The danger of the &lt;span class="caps"&gt;AI&lt;/span&gt; singularity may not be intelligence surpassing humanity, but intelligence becoming self-improving within isolated concentrations of power. We need improvement across organizations, not just within&amp;nbsp;them.&lt;/p&gt;</summary><content type="html">&lt;hr&gt;
-&lt;h1&gt;Distributed Intelligence vs. Concentrated&amp;nbsp;Intelligence&lt;/h1&gt;
+&lt;h1&gt;The Runaway Singularity: The Day &lt;span class="caps"&gt;AI&lt;/span&gt; Stops Including&amp;nbsp;Us&lt;/h1&gt;
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://jasonwang.us&lt;br&gt;
 &lt;strong&gt;Source:&lt;/strong&gt; Adapted from a ChatGPT conversation on &amp;#8220;The Silent&amp;nbsp;Singularity&amp;#8221;&lt;/p&gt;
 &lt;h2&gt;The Central&amp;nbsp;Proposition&lt;/h2&gt;
@@ -220,8 +220,6 @@
 &lt;p&gt;What happens when an organization develops an &lt;span class="caps"&gt;AI&lt;/span&gt; research ecosystem capable of continuously improving its own capabilities, accumulating discoveries, and using those discoveries to accelerate further research — while keeping the entire process&amp;nbsp;internal?&lt;/p&gt;
 &lt;p&gt;The organization becomes a self-improving technological entity. Its research feeds its development. Its development improves its research. Its discoveries create competitive advantages that fund and accelerate further discoveries. And because its knowledge and capabilities are retained internally, the organization increasingly separates itself from the rest of the&amp;nbsp;world.&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;I believe this is a more meaningful way to think about a runaway singularity: not simply an intelligence that runs away from humanity, but an organizational structure that runs away from the rest of the&amp;nbsp;ecosystem.&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;strong&gt;Concentrated intelligence — all research stays inside one&amp;nbsp;organization:&lt;/strong&gt;&lt;/p&gt;
-&lt;p&gt;&lt;img alt="Concentrated intelligence diagram" src="images/concentrated-intelligence.svg"&gt;&lt;/p&gt;
 &lt;h2&gt;The Problem Is Concentration, Not&amp;nbsp;Self-Improvement&lt;/h2&gt;
 &lt;p&gt;There is nothing inherently wrong with reinforcement learning, recursive improvement, or &lt;span class="caps"&gt;AI&lt;/span&gt; systems that conduct increasingly sophisticated research. In fact, these are precisely the capabilities we want to&amp;nbsp;develop.&lt;/p&gt;
 &lt;p&gt;Imagine multiple organizations, each equipped with increasingly capable &lt;span class="caps"&gt;AI&lt;/span&gt; research systems. Each organization develops its own research capabilities, discovers new technologies, improves its models, and improves its own research processes. This is a desirable form of technological&amp;nbsp;acceleration.&lt;/p&gt;
@@ -293,9 +291,11 @@
 &lt;p&gt;&lt;strong&gt;Concentrated&amp;nbsp;intelligence&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Closed organizational&amp;nbsp;improvement&lt;/p&gt;
 &lt;p&gt;Knowledge and improvements circulate within the organization. Other organizations cannot independently participate in or build upon the accumulated&amp;nbsp;research.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Concentrated intelligence — all research stays inside one organization" src="images/concentrated-intelligence.svg"&gt;&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Distributed&amp;nbsp;intelligence&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;Open organizational&amp;nbsp;improvement&lt;/p&gt;
 &lt;p&gt;Each organization has its own improvement loop, but discoveries move across organizational boundaries. Independent systems can verify, challenge, and extend one another&amp;#8217;s&amp;nbsp;work.&lt;/p&gt;
+&lt;p&gt;&lt;img alt="Distributed intelligence — knowledge flows between organizations" src="images/distributed-intelligence.svg"&gt;&lt;/p&gt;
 &lt;p&gt;There are four particularly important principles embedded in this&amp;nbsp;model:&lt;/p&gt;
 &lt;table&gt;
 &lt;thead&gt;
