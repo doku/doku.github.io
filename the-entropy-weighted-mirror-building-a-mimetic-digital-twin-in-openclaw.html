@@ -48,6 +48,11 @@
 <p>By calculating the <strong>Predictive Gap</strong>—the distance between what the agent expects to hear and what the user actually says—we can identify the unique stylistic and conceptual deviations that define an individual. When the agent acts to <strong>minimize the surprisal gap</strong> between itself and its specific user, it ceases to be a generic tool and begins to mimic the user&#8217;s unique cadence, vocabulary, and worldview in&nbsp;real-time.</p>
 <p>This post details the implementation of a recursive, entropy-weighted memory system in OpenClaw designed to achieve this&nbsp;resonance.</p>
 <h2>I. The Theory of the Predictive&nbsp;Gap</h2>
+<p><strong>Listen to this&nbsp;post:</strong></p>
+<p><audio controls preload="none">
+  <source src="/media/mimetic-digital-twin-entropy-memory.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio></p>
 <p>The core of this implementation rests on <strong>Surprisal Theory</strong>. In information theory, surprisal (or self-information) is the negative log of probability. We apply this to the human-<span class="caps">AI</span> interaction loop by monitoring the <strong>Predictive Gap</strong>:</p>
 <ul>
 <li><strong>Predicted Interaction:</strong> When a user&#8217;s input aligns with the agent&#8217;s internalized &#8220;expectations&#8221; (based on previous interactions), the surprisal is&nbsp;low. </li>

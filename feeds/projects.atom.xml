@@ -4,6 +4,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://shipdefense.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; TypeScript, Three.js, Vite,&amp;nbsp;MediaPipe&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/magnetic-hound.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;Magnetic Hound is a 3D browser game about the &lt;span class="caps"&gt;HOUND&lt;/span&gt;, a magnetic quadruped robot with a goose-neck sensor and gun mast, sent aboard the hijacked freighter &lt;em&gt;Meridian&lt;/em&gt;. Every surface — floor, ceiling, walls — is walkable. There is no global &amp;#8220;up.&amp;#8221; The surface you are standing on defines which way is&amp;nbsp;down.&lt;/p&gt;
 &lt;p&gt;This is not a conventional shooter. The ship is hijacked, and the &lt;span class="caps"&gt;HOUND&lt;/span&gt; is a retrieval unit, not a wrecking crew. A rifle round through the exterior hull opens the &lt;em&gt;Meridian&lt;/em&gt; to space and ends the run. So the quiet tools are the real ones: a capture net, a claw, and a magnetic grapple — one stealthy approach at a&amp;nbsp;time.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
@@ -73,6 +78,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://hypescore.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; React, MediaPipe pose detection, WebAssembly, Web&amp;nbsp;Workers&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/hypescore-static-web-app.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;HypeScore is a real-time hype meter. You turn on your webcam, move around, and it gives you a score based on your energy and&amp;nbsp;movement.&lt;/p&gt;
 &lt;p&gt;It&amp;#8217;s not a fitness tracker. It&amp;#8217;s not counting steps or calories. It&amp;#8217;s measuring &lt;em&gt;hype&lt;/em&gt; — how much energy you&amp;#8217;re putting into the&amp;nbsp;moment.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
@@ -124,6 +134,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://playlist.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; Python FastAPI,&amp;nbsp;React&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/activityplaylist-exercise-tracking.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;Your exercise history is probably scattered across notes apps, photos, and your memory. “What did I bench last month?” “How many miles did I run in July?” You have to dig. Not anymore. This is one place for every workout, every set, every&amp;nbsp;rep.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
 &lt;ul&gt;
@@ -166,6 +181,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://future.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; Python&amp;nbsp;FastAPI&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/possible-nodes-causal-reasoning.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;You’re about to make a decision. Maybe it’s a job change. Maybe it’s moving cities. Maybe it’s something smaller but still important. You can guess what happens next. Or you can see it. This is a system for modeling causal relationships and exploring “what if” scenarios before you&amp;nbsp;commit.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
 &lt;ul&gt;
@@ -208,6 +228,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://niche.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; Python FastAPI, SQLite, wiki-style&amp;nbsp;frontend&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/nicheapp-research-paper-tracker.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;You know the feeling. You find a great paper, read half of it, tell yourself you’ll come back, and then it’s buried under twenty other tabs. Three months later you remember there was something useful in there, but you can’t find it. This is your research memory — every paper you read, every connection you make, every insight — saved, connected, and actually findable six months from&amp;nbsp;now.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
 &lt;ul&gt;
@@ -259,6 +284,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://mapscout.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; Python FastAPI,&amp;nbsp;React&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/map-scout-ai-tour-guide.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;Most map apps tell you where things are. They don’t tell you why they matter. This is an &lt;span class="caps"&gt;AI&lt;/span&gt;-powered virtual tour guide that turns map exploration into storytelling. Instead of just blue dots and street names, you get the history behind that corner bakery, why that weird building looks the way it does, and the local secrets that aren’t on any&amp;nbsp;postcard.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
 &lt;ul&gt;
@@ -301,6 +331,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://zhuyin.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; Node.js, Next.js, vanilla&amp;nbsp;JavaScript&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/zhuyin-trainer-mandarin-phonetics.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;Pinyin lies to you. It uses familiar English letters, so your brain reads them like English. “q” isn’t “q.” “x” isn’t “x.” You think you’re saying it right, and native speakers hear something completely different. This trainer uses Zhuyin (Bopomofo) — the phonetic system Taiwan actually uses to teach kids — so you learn the sounds exactly as they are, with no bad&amp;nbsp;habits.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
 &lt;ul&gt;
@@ -343,6 +378,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://aura.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; Node.js, React, OpenRouter &lt;span class="caps"&gt;LLM&lt;/span&gt;&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/healthcoach-ai-health-coaching.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;This is a health coach that remembers. Most fitness apps are just calendars with a sad graph — you log your workout, and then nothing happens. No feedback. No guidance. This is different. It’s an &lt;span class="caps"&gt;AI&lt;/span&gt; coach that actually looks at what you did and has an opinion on what you should do&amp;nbsp;next.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
 &lt;ul&gt;
@@ -390,6 +430,11 @@
 &lt;p&gt;&lt;strong&gt;&lt;span class="caps"&gt;URL&lt;/span&gt;:&lt;/strong&gt; https://drone.jasonwang.us&lt;br&gt;
 &lt;strong&gt;Stack:&lt;/strong&gt; React, Three.js, Rapier physics,&amp;nbsp;Zustand&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Is&lt;/h2&gt;
+&lt;p&gt;&lt;strong&gt;Listen to this&amp;nbsp;post:&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;&lt;audio controls preload="none"&gt;
+  &lt;source src="/media/drone-simulator-vtol-flight.mp3" type="audio/mpeg"&gt;
+  Your browser does not support the audio element.
+&lt;/audio&gt;&lt;/p&gt;
 &lt;p&gt;This is a &lt;span class="caps"&gt;VTOL&lt;/span&gt; drone flight simulator that runs in your browser. You’re not watching a video — you’re flying a simulated drone and seeing every control decision happen in real time. Every tilt, every correction, every control surface moving as you manipulate the&amp;nbsp;sticks.&lt;/p&gt;
 &lt;h2&gt;What It&amp;nbsp;Does&lt;/h2&gt;
 &lt;ul&gt;
