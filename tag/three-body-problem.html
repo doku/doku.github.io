@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>Egresspathy - three-body-problem</title>
+                        <link rel="stylesheet" href="https://jasonwang.us/theme/css/main.css" />
+                                <link href="https://jasonwang.us/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Egresspathy Atom Feed" />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://jasonwang.us/">Egresspathy <strong>A digital sanctuary for personal insights and technical experiments.</strong></a></h1>
+                        <nav><ul>
+                                                <li><a href="https://jasonwang.us/pages/about-me.html">About&nbsp;Me</a></li>
+                                                <li><a href="https://jasonwang.us/category/ai.html">AI</a></li>
+                                                <li><a href="https://jasonwang.us/category/blog.html">Blog</a></li>
+                                                <li><a href="https://jasonwang.us/category/curiosity.html">Curiosity</a></li>
+                                                <li><a href="https://jasonwang.us/category/ideas.html">Ideas</a></li>
+                                                <li><a href="https://jasonwang.us/category/projects.html">Projects</a></li>
+                                                <li><a href="https://jasonwang.us/category/review.html">Review</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+
+                <aside id="featured" class="body">
+                    <article>
+                        <h1 class="entry-title"><a href="https://jasonwang.us/from-light-years-to-clock-cycles-testing-the-dark-forest-across-space-and-time.html">From Light-Years to Clock Cycles: Testing the Dark Forest Across Space and&nbsp;Time</a></h1>
+<footer class="post-info">
+        <abbr class="published" title="2026-12-14T10:00:00+08:00">
+                Published: Mon 14 December 2026
+        </abbr>
+
+                <address class="vcard author">
+                        By                                 <a class="url fn" href="https://jasonwang.us/author/jason-wang.html">Jason Wang</a>
+                </address>
+        <p>In <a href="https://jasonwang.us/category/blog.html">Blog</a>.</p>
+<p>tags: <a href="https://jasonwang.us/tag/ai.html">AI</a> <a href="https://jasonwang.us/tag/game-theory.html">game-theory</a> <a href="https://jasonwang.us/tag/dark-forest.html">dark-forest</a> <a href="https://jasonwang.us/tag/simulation.html">simulation</a> <a href="https://jasonwang.us/tag/three-body-problem.html">three-body-problem</a> <a href="https://jasonwang.us/tag/temporal-dark-forest.html">temporal-dark-forest</a> <a href="https://jasonwang.us/tag/liu-cixin.html">Liu-Cixin</a> </p>        
+</footer><!-- /.post-info --><h1>From Light-Years to Clock Cycles: Testing the Dark Forest Across Space and&nbsp;Time</h1>
+<p>In Liu Cixin&#8217;s <em>The Three-Body Problem</em>, the universe is eerily quiet—not because life is rare, and not because alien civilizations are naturally cruel, but because survival under uncertainty pushes even benevolent civilizations to shoot&nbsp;first.</p>
+<p><strong>Listen to this&nbsp;post:</strong></p>
+<p><audio controls preload="none">
+  <source src="/media/temporal-dark-forest.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio></p>
+<p>It is one of the most memorable ideas in modern science fiction. But does it actually hold up when you formalize it as a game-theoretic experiment? And more interestingly: <strong>does the same trap appear when two agents occupy the same room, but think at radically different&nbsp;speeds?</strong></p>
+<p>Over a series of experiments—moving from a <em>Three-Body Problem</em> baseline&nbsp;(<code>3,300</code> simulated encounters) to a <strong>Temporal Dark Forest</strong> simulator&nbsp;(<code>10,000+</code> repeated-game episodes)—we tested both questions from first principles. Here is what we built, what broke along the way, and the exact conditions under which hostility emerges between agents that have no built-in desire to&nbsp;fight.</p>
+<hr>
+<h2>1. The Classical Dark Forest: Why Benevolent Civilizations Still Shoot&nbsp;First</h2>
+<p>The novel builds the Dark Forest from two axioms and two&nbsp;concepts:</p>
+<ol>
+<li><strong>Survival is the primary need</strong> of any civilization. Elimination is&nbsp;final.</li>
+<li><strong>Civilizations continuously grow</strong>, while total matter in the universe remains&nbsp;fixed.</li>
+<li><strong>The Chain of Suspicion:</strong> Even if Civilization A is benevolent and believes Civilization B is benevolent, A cannot verify that B <em>knows</em> A is benevolent. Across light-years of communication delay, that recursive doubt&nbsp;(<code>I think you think I think...</code>) cannot be closed in&nbsp;time.</li>
+<li><strong>Technological Explosion:</strong> A weaker civilization can undergo a sudden, discontinuous leap in capability while a message or strike is still in transit—turning a harmless neighbor into an existential threat&nbsp;overnight.</li>
+</ol>
+<h3>Experimental Setup: The <em>Three-Body Problem</em>&nbsp;Baseline</h3>
+<p>To test this without rigging the outcome, we forced <strong>every pair of civilizations in our core matrix to be truly benevolent</strong>&nbsp;(<code>malicious = False</code>). Neither wanted war. Each round, a civilization could choose one of three&nbsp;actions:</p>
+<ul>
+<li><strong>Hide&nbsp;(<code>H</code>):</strong> Stay silent and collect a safe baseline payoff&nbsp;(<code>+1.0</code>/round).</li>
+<li><strong>Signal Peace&nbsp;(<code>S</code>):</strong> Broadcast peaceful intent&nbsp;(<code>+2.5</code> to <code>+3.5</code> mutual bonus if verified), risking coordinate exposure with&nbsp;probability <code>p_detect</code>.</li>
+<li><strong>Preemptive Strike&nbsp;(<code>X</code>):</strong> Available once the neighbor&#8217;s coordinates are known (via signaling or passive discovery&nbsp;at <code>6% × p_detect</code> per round).&nbsp;Costs <code>2.0</code>, travels&nbsp;for <code>d</code> rounds, and inflicts an existential loss&nbsp;of <code>-12.0</code> if it&nbsp;hits.</li>
+</ul>
+<p>We swept interstellar delay&nbsp;(<code>d ∈ {0, 2, 8, 20}</code>), technological explosion rate&nbsp;(<code>p_boom ∈ {0.00, 0.02, 0.10}</code>), hostile prior&nbsp;(<code>p_hostile</code>), stealth&nbsp;(<code>p_detect</code>), resource scarcity&nbsp;(<code>abundant</code> vs <code>fixed_pie</code>), and recursive reasoning&nbsp;depth <code>k ∈ {0, 1, 2}</code> (including asymmetric&nbsp;intelligence <code>k = (2, 0)</code>).</p>
+<h3>Baseline Results: Delay + Suspicion Create a 97% First-Strike&nbsp;Rate</h3>
+<table>
+<thead>
+<tr>
+<th>Ablation&nbsp;(<code>ref: d=8, p_boom=0.02, p_hostile=0.25, k=(2,2)</code>)</th>
+<th style="text-align: right;">Strike Rate [95% <span class="caps">CI</span>]</th>
+<th style="text-align: right;">Mutual Survival</th>
+<th style="text-align: right;">Peace Frac</th>
+<th style="text-align: right;">Hide Frac</th>
+<th style="text-align: right;">Dark Forest Eq</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline_fixed_pie</code></td>
+<td style="text-align: right;"><strong>0.970</strong> [0.936, 1.004]</td>
+<td style="text-align: right;">0.120</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.284</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td><code>abundant_resources</code></td>
+<td style="text-align: right;">0.980 [0.952, 1.008]</td>
+<td style="text-align: right;">0.110</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.980</td>
+</tr>
+<tr>
+<td><strong><code>zero_delay</code> (<code>d = 0</code>)</strong></td>
+<td style="text-align: right;"><strong>0.000</strong> [0.000, 0.000]</td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;"><strong>0.000</strong></td>
+</tr>
+<tr>
+<td><strong><code>zero_hostile_prior</code> (<code>p_hostile = 0</code>)</strong></td>
+<td style="text-align: right;"><strong>0.000</strong> [0.000, 0.000]</td>
+<td style="text-align: right;"><strong>1.000</strong></td>
+<td style="text-align: right;"><strong>0.730</strong></td>
+<td style="text-align: right;">0.101</td>
+<td style="text-align: right;"><strong>0.000</strong></td>
+</tr>
+<tr>
+<td><code>zero_tech_boom</code></td>
+<td style="text-align: right;">0.960 [0.921, 0.999]</td>
+<td style="text-align: right;">0.160</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.960</td>
+</tr>
+<tr>
+<td><code>high_hostile_prior_50</code></td>
+<td style="text-align: right;">1.000 [1.000, 1.000]</td>
+<td style="text-align: right;">0.100</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td><code>naive_k0</code></td>
+<td style="text-align: right;">0.830 [0.756, 0.904]</td>
+<td style="text-align: right;">0.450</td>
+<td style="text-align: right;">0.310</td>
+<td style="text-align: right;">0.128</td>
+<td style="text-align: right;">0.830</td>
+</tr>
+<tr>
+<td><strong><code>low_detect_10pct</code> (stealth)</strong></td>
+<td style="text-align: right;"><strong>0.390</strong> [0.294, 0.486]</td>
+<td style="text-align: right;"><strong>0.710</strong></td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;"><strong>0.829</strong></td>
+<td style="text-align: right;">1.000</td>
+</tr>
+<tr>
+<td><code>asym_intel_k2_k0</code></td>
+<td style="text-align: right;">0.970 [0.936, 1.004]</td>
+<td style="text-align: right;">0.180</td>
+<td style="text-align: right;">0.000</td>
+<td style="text-align: right;">0.237</td>
+<td style="text-align: right;">1.000</td>
+</tr>
+</tbody>
+</table>
+<p>Three patterns jump straight&nbsp;out:</p>
+<ul>
+<li><strong>Two switches turn the entire Dark Forest off:</strong> Removing light-speed delay&nbsp;(<code>d = 0</code>) <em>or</em> removing initial suspicion&nbsp;(<code>p_hostile = 0</code>) drops first strikes from <strong>97% to 0%</strong> and raises mutual survival to <strong>100%</strong>.</li>
+<li><strong>Higher reasoning depth destroys deterrence:</strong> In the core sweep&nbsp;at <code>d = 2, p_boom = 0.10</code>, naive civilizations&nbsp;(<code>k = (0, 0)</code>) actually <em>hesitated</em> to strike&nbsp;(<code>0.360</code> strike rate). Once either agent modeled the other&#8217;s Chain of Suspicion&nbsp;(<code>k = (1, 1)</code>, <code>(2, 2)</code>, or&nbsp;asymmetric <code>(2, 0)</code>), the strike rate snapped right back to <strong>1.000</strong>.</li>
+<li><strong>Stealth converts war into silence:</strong> Dropping detectability&nbsp;to <code>10%</code> cut strikes&nbsp;from <code>0.970</code> to <strong><code>0.390</code></strong> and raised mutual survival to <strong><code>0.710</code></strong>—simply because civilizations spent <strong><code>82.9%</code></strong> of rounds hiding quietly in the&nbsp;dark.</li>
+</ul>
+<hr>
+<h2>2. Crossing the Bridge: The Temporal Dark&nbsp;Forest</h2>
+<p>In the classical Dark Forest, <strong>space</strong> creates the information gap: light takes years to cross between&nbsp;stars.</p>
+<p>In the <strong>Temporal Dark Forest</strong>, <strong>cognitive speed</strong> creates the gap. Two agents can share the same external environment and take the exact same number of physical actions per round, yet operate on radically different internal&nbsp;clocks:</p>
+<ul>
+<li><strong>Environment clock:</strong> When real actions happen, payoffs are scored, and resources update (fixed at <strong>1 action per agent per round</strong>).</li>
+<li><strong>Cognition clock:</strong> How many times an agent can revise beliefs, evaluate candidate policies, and update its strategy between actions ($\rho = u_{\text{fast}} /&nbsp;u_{\text{slow}}$).</li>
+<li><strong>Communication clock:</strong> How many external rounds it takes for an action observation or message to arrive&nbsp;(<code>delay = d</code>).</li>
+</ul>
+<p>When $\rho = 20$, the fast agent can revise its internal model and strategy twenty times while the slow agent is still reacting to yesterday&#8217;s message. The receiver isn&#8217;t necessarily irrational—it is optimizing against a <em>version of its partner that no longer exists</em>.</p>
+<hr>
+<h2>3. Experimental Requirements (How to Reconstruct This&nbsp;Cleanly)</h2>
+<p>To isolate <strong>asynchronous cognition</strong> without cheating, a valid Temporal Dark Forest simulator has to enforce strict&nbsp;rules:</p>
+<ol>
+<li><strong>Equal external actions:</strong> Faster thinking never buys extra physical moves or extra resource&nbsp;consumption.</li>
+<li><strong>External-clock policy hazard:</strong> Any exogenous policy-change hazard ($h = 0.08$) runs once per <em>environment round</em>, never once per internal&nbsp;update.</li>
+<li><strong>25-policy reactive strategy space:</strong> Policies are pairs $(p_C, p_D) \in \{0, 0.25, 0.5, 0.75, 1\}^2$ representing the probability of cooperating after the opponent cooperated or defected, with action tremble $\epsilon =&nbsp;0.02$.</li>
+<li><strong>State-aware exact evaluation:</strong> Candidate policies are scored with an exact $4 \times 4$ Markov-chain rollout over joint&nbsp;states <code>(CC, CD, DC, DD)</code> starting from the <em>current</em> interaction state (horizon $H = 12$, discount $\delta =&nbsp;0.95$).</li>
+<li><strong>Switching cost anchored to reality:</strong> A switching cost ($c_{\text{switch}} = 0.35$) compares candidates against the agent&#8217;s <em>last externally executed policy</em>, not intermediate scratchpad&nbsp;evaluations.</li>
+<li><strong>Paired controls and unit-tested symmetry:</strong> Every asynchronous run shares the same random seed, initial policies, and delay schedule as a synchronous&nbsp;control; <code>ratio = 1</code> must&nbsp;match <code>sync</code> identically; <code>sync</code> must be invariant to&nbsp;nominal <code>ratio</code>; and fast/slow roles&nbsp;(<code>A</code>/<code>B</code>) are swapped to eliminate&nbsp;bias.</li>
+<li><strong>One-at-a-time ablations:</strong> Always&nbsp;test <code>zero_delay</code>, <code>freeze_policy</code>, <code>reveal_policy</code>, <code>zero_hazard</code>,&nbsp;and <code>burst_compute</code> (equal total evaluations, clustered in time) so you know <em>why</em> an outcome&nbsp;happened.</li>
+</ol>
+<hr>
+<h2>4. What Failed First—and What Finally Broke&nbsp;Coordination</h2>
+<p>Science works best when you show the dead ends too. Before finding a clean Temporal Dark Forest collapse, two earlier setups failed for completely instructive&nbsp;reasons:</p>
+<ul>
+<li>
+<p><strong>Pitfall 1 — The Exhaustion Trap (Shared-Pool Resource Pilot, 288 episodes):</strong>
+  With a depleting shared pool&nbsp;(<code>C = 0.5</code>, <code>D = 1.2</code>, reserve&nbsp;floor <code>1.0</code>,&nbsp;regen <code>0.90 / 0.45 / 0.15</code> over <code>240</code> rounds), every regime ran dry almost immediately. <strong><code>89.5%</code> to <code>98.4%</code></strong> of rounds turned into&nbsp;unaffordable <code>NOOP</code> failures, drowning out any difference between sync and async&nbsp;agents.</p>
+</li>
+<li>
+<p><strong>Pitfall 2 — Payoff Dominance in Prisoner&#8217;s Dilemma (792 episodes):</strong>
+  In repeated Prisoner&#8217;s Dilemma&nbsp;(<code>CC=(3,3), CD=(0,5), DC=(5,0), DD=(1,1)</code>), async cognition lowered joint payoff across all delays&nbsp;(<code>-0.052</code> to <code>-0.189</code>), even&nbsp;at <code>delay = 0</code>. When we turned&nbsp;on <code>reveal_policy</code> (perfect knowledge of the opponent&#8217;s policy), mutual defection actually <strong>jumped&nbsp;from <code>0.831</code> to <code>0.931</code></strong>. That proved <span class="caps">PD</span> hostility came from finite-horizon dominance, not Dark Forest&nbsp;uncertainty.</p>
+</li>
+</ul>
+<h3>Success 1: Stag Hunt — Where Uncertainty Actually Causes Hostility (1,440&nbsp;Episodes)</h3>
+<p>Switching to <strong>Stag Hunt</strong>&nbsp;(<code>CC=(4,4), CD=(0,3), DC=(3,0), DD=(2,2)</code>) fixes the problem because mutual&nbsp;cooperation <code>(C, C)</code> is a genuine payoff-dominant Nash equilibrium. If both agents know what the other is doing, cooperating strictly beats&nbsp;defecting.</p>
+<p>Across&nbsp;a <code>1,440</code>-episode sweep&nbsp;(<code>40</code> episodes per&nbsp;cell, <code>240</code> rounds):</p>
+<table>
+<thead>
+<tr>
+<th>Ablation</th>
+<th style="text-align: right;">Ratio</th>
+<th style="text-align: right;">Delay</th>
+<th style="text-align: right;">Mutual Coop [95% <span class="caps">CI</span>]</th>
+<th style="text-align: right;">Mutual Defect</th>
+<th style="text-align: right;">Joint Payoff</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>reveal_policy</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.759 [0.640, 0.878]</td>
+<td style="text-align: right;">0.198</td>
+<td style="text-align: right;">6.993</td>
+</tr>
+<tr>
+<td><code>reveal_policy</code></td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.809 [0.702, 0.916]</td>
+<td style="text-align: right;">0.150</td>
+<td style="text-align: right;">7.195</td>
+</tr>
+<tr>
+<td><strong><code>reveal_policy</code></strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>0.910 [0.844, 0.975]</strong></td>
+<td style="text-align: right;"><strong>0.053</strong></td>
+<td style="text-align: right;"><strong>7.602</strong></td>
+</tr>
+<tr>
+<td><code>baseline</code></td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.209 [0.125, 0.292]</td>
+<td style="text-align: right;">0.738</td>
+<td style="text-align: right;">4.782</td>
+</tr>
+<tr>
+<td><strong><code>baseline</code></strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>0.002 [0.001, 0.002]</strong></td>
+<td style="text-align: right;"><strong>0.956</strong></td>
+<td style="text-align: right;"><strong>3.963</strong></td>
+</tr>
+<tr>
+<td><strong><code>burst_compute</code></strong></td>
+<td style="text-align: right;"><strong>20</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>0.081 [0.007, 0.155]</strong></td>
+<td style="text-align: right;"><strong>0.868</strong></td>
+<td style="text-align: right;"><strong>4.274</strong></td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Under <strong>transparency&nbsp;(<code>reveal_policy</code>)</strong>, faster thinking <em>helps</em> coordination across every delay&nbsp;(<code>0.764 → 0.919</code> at <code>d=0</code>; <code>0.759 → 0.910</code> at <code>d=2</code>; <code>0.701 → 0.889</code> at <code>d=8</code>).</li>
+<li>Under <strong>delayed, opaque beliefs&nbsp;(<code>baseline</code>)</strong>, adding&nbsp;just <code>2</code> rounds of lag drops mutual cooperation from <strong><code>91.0%</code> to <code>0.2%</code></strong> and locks agents into defensive defection (<strong><code>95.6%</code></strong>).</li>
+<li>Spacing the exact same number of updates into bursts&nbsp;(<code>burst_compute</code>) rescues <strong><code>40×</code></strong> more cooperation&nbsp;at <code>delay = 2, ratio = 20</code> (<code>0.081</code> vs <code>0.002</code>).</li>
+</ul>
+<h3>Success 2: The High-Powered Resource Knife-Edge (6,000&nbsp;Episodes)</h3>
+<p>Finally, to test Axiom 2 (finite resources) <em>without</em> triggering the exhaustion trap, we added a <strong>zero-sum fixed-pie&nbsp;budget <code>R</code></strong> regenerated fresh every round&nbsp;(<code>C = 0.5</code>, <code>D = 1.0</code>).&nbsp;Because <code>CC = 1.0</code>, mutual cooperation <strong>always fits cleanly</strong>; only hoarding&nbsp;(<code>D</code>) causes rivalrous&nbsp;contention.</p>
+<p>We&nbsp;ran <code>6,000</code> main episodes&nbsp;(<code>25</code> paired seeds = <strong><code>200</code> paired episodes&nbsp;per <code>(R, delay)</code> cell</strong>)&nbsp;across <code>R = 1.4, 1.5, 1.6, 1.7, 1.8</code> at <code>ratio = 20</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Pie&nbsp;Zone <code>R</code></th>
+<th style="text-align: right;">Delay</th>
+<th style="text-align: right;">Sync Coop</th>
+<th style="text-align: right;">Async Coop</th>
+<th style="text-align: right;">Δ Mutual Coop [95% <span class="caps">CI</span>]</th>
+<th style="text-align: right;">p (Coop)</th>
+<th style="text-align: right;">Δ Joint Payoff [95% <span class="caps">CI</span>]</th>
+<th style="text-align: right;">p (Payoff)</th>
+<th style="text-align: right;">Δ Squeeze</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>R = 1.4</code> (<code>CD</code> <span class="amp">&amp;</span> <code>DD</code> collide)</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">0.965</td>
+<td style="text-align: right;">0.970</td>
+<td style="text-align: right;">+0.005 [+0.003, +0.006]</td>
+<td style="text-align: right;">&lt;0.0001</td>
+<td style="text-align: right;">+0.031 [+0.021, +0.040]</td>
+<td style="text-align: right;">&lt;0.0001</td>
+<td style="text-align: right;">-0.005</td>
+</tr>
+<tr>
+<td><code>R = 1.4</code> (<code>CD</code> <span class="amp">&amp;</span> <code>DD</code> collide)</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">0.941</td>
+<td style="text-align: right;">0.934</td>
+<td style="text-align: right;">-0.007 [-0.019, +0.004]</td>
+<td style="text-align: right;">0.2095</td>
+<td style="text-align: right;">-0.043 [-0.116, +0.029]</td>
+<td style="text-align: right;">0.2423</td>
+<td style="text-align: right;">+0.007</td>
+</tr>
+<tr>
+<td><strong><code>1.5 ≤ R &lt; 2.0</code> (only <code>DD</code> collides)</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+<td style="text-align: right;"><strong>0.917</strong></td>
+<td style="text-align: right;"><strong>0.934</strong></td>
+<td style="text-align: right;"><strong>+0.017 [+0.006, +0.027]</strong></td>
+<td style="text-align: right;"><strong>0.0016</strong></td>
+<td style="text-align: right;"><strong>+0.089 [+0.031, +0.148]</strong></td>
+<td style="text-align: right;"><strong>0.0025</strong></td>
+<td style="text-align: right;"><strong>-0.006</strong></td>
+</tr>
+<tr>
+<td><strong><code>1.5 ≤ R &lt; 2.0</code> (only <code>DD</code> collides)</strong></td>
+<td style="text-align: right;"><strong>2</strong></td>
+<td style="text-align: right;"><strong>0.547</strong></td>
+<td style="text-align: right;"><strong>0.489</strong></td>
+<td style="text-align: right;"><strong>-0.059 [-0.110, -0.007]</strong></td>
+<td style="text-align: right;"><strong>0.0245</strong></td>
+<td style="text-align: right;"><strong>-0.329 [-0.618, -0.039]</strong></td>
+<td style="text-align: right;"><strong>0.0250</strong></td>
+<td style="text-align: right;"><strong>+0.035</strong></td>
+</tr>
+<tr>
+<td><code>1.5 ≤ R &lt; 2.0</code> (only <code>DD</code> collides)</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">0.358</td>
+<td style="text-align: right;">0.395</td>
+<td style="text-align: right;">+0.037 [-0.014, +0.087]</td>
+<td style="text-align: right;">0.1533</td>
+<td style="text-align: right;">+0.211 [-0.068, +0.490]</td>
+<td style="text-align: right;">0.1360</td>
+<td style="text-align: right;">-0.027</td>
+</tr>
+</tbody>
+</table>
+<p>Inside the exact <strong>knife-edge zone&nbsp;(<code>1.5 ≤ R &lt; 2.0</code>)</strong> where unilateral hoarding works safely but mutual hoarding collides, <strong>the exact same speed advantage flips sign</strong>:</p>
+<ul>
+<li>At <strong><code>delay = 0</code></strong>, faster thinking <strong>significantly helps</strong>&nbsp;(<code>+1.7%</code> mutual&nbsp;cooperation, <code>p = 0.0016</code>; <code>+0.089</code> joint&nbsp;payoff, <code>p = 0.0025</code>).</li>
+<li>At <strong><code>delay = 2</code></strong>, faster thinking <strong>significantly hurts</strong>&nbsp;(<code>-5.9%</code> mutual&nbsp;cooperation, <code>p = 0.0245</code>; <code>-0.329</code> joint&nbsp;payoff, <code>p = 0.0250</code>; <code>+3.5%</code> squeeze&nbsp;collisions).</li>
+<li>Turn on <strong><code>reveal_policy</code></strong>&nbsp;at <code>delay = 2</code>, and cooperation snaps straight back to <strong><code>91.0%</code></strong>&nbsp;(<code>7.499 / 8.0</code>).</li>
+<li>Push delay&nbsp;to <code>8</code>, and <em>both</em> sync and async agents lose track—washing out the speed difference&nbsp;(<code>p = 0.1533</code>).</li>
+</ul>
+<hr>
+<h2>5. Side-by-Side: Space vs.&nbsp;Time</h2>
+<table>
+<thead>
+<tr>
+<th>Dimension</th>
+<th>Classical (<em>Three-Body Problem</em>)</th>
+<th>Temporal Dark Forest</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Source of mismatch</td>
+<td>Light-speed delay + tech explosion</td>
+<td>Asynchronous cognitive speed + hidden policy drift</td>
+</tr>
+<tr>
+<td>Stakes</td>
+<td>Existential elimination&nbsp;(<code>-12</code> vs <code>+3.5</code> peace)</td>
+<td>Repeated Stag Hunt + zero-sum per-round squeeze</td>
+</tr>
+<tr>
+<td>At <code>delay = 0</code></td>
+<td>Peace holds&nbsp;(<code>0%</code> strikes, <code>100%</code> survival)</td>
+<td>Speed <strong>helps</strong> cooperation&nbsp;(<code>+1.7%, p = 0.0016</code>)</td>
+</tr>
+<tr>
+<td>At <code>delay &gt; 0</code></td>
+<td>Benevolent civs strike&nbsp;(<code>97%</code>)&nbsp;when <code>k ≥ 1</code></td>
+<td>Speed <strong>hurts</strong> cooperation&nbsp;(<code>-5.9%, p = 0.0245</code> at <code>d=2</code>)</td>
+</tr>
+<tr>
+<td>Transparency fix</td>
+<td><code>p_hostile = 0</code> or <code>d = 0</code> eliminates strikes</td>
+<td><code>reveal_policy</code> restores <code>91.0%</code> cooperation</td>
+</tr>
+<tr>
+<td>Scarcity role</td>
+<td>Increases silent hiding&nbsp;(<code>0.128 → 0.284</code>)</td>
+<td>Creates sharp knife-edge&nbsp;(<code>1.5 ≤ R &lt; 2.0</code>)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>6. What This Proves—and What It&nbsp;Doesn&#8217;t</h2>
+<p>These experiments are stylized, two-agent Bayesian simulations—not proofs that real-world <span class="caps">AI</span> systems will automatically become hostile. A finite 25-policy grid saturates&nbsp;above <code>ratio = 25</code>, and discrete resource costs create sharp&nbsp;thresholds.</p>
+<p>What the simulations <em>do</em> establish cleanly is a testable mechanism: <strong>neither space nor speed automatically breeds conflict on its own.</strong> In the <em>Three-Body Problem</em>, hostility requires both communication lag and recursive doubt. In the Temporal Dark Forest, faster thinking is genuinely helpful when feedback is immediate or intentions are transparent—and becomes a coordination hazard only when paired with <strong>delayed information</strong> and <strong>incentives sitting on a defensive knife-edge</strong>.</p>
+<p>In both universes, the real enemy isn&#8217;t malice or intelligence. It&#8217;s making high-stakes decisions about a neighbor whose state has already moved on while the light—or the message—was still in&nbsp;transit.</p>                    </article>
+                </aside><!-- /#featured -->
+                <section id="extras" class="body">
+                                <div class="blogroll">
+                                        <h2>links</h2>
+                                        <ul>
+                                                        <li><a href="https://getpelican.com/">Pelican</a></li>
+                                                        <li><a href="https://www.python.org/">Python.org</a></li>
+                                                        <li><a href="https://palletsprojects.com/p/jinja/">Jinja2</a></li>
+                                        </ul>
+                                </div><!-- /.blogroll -->
+                                <div class="social">
+                                        <h2>social</h2>
+                                        <ul>
+                                                        <li><a href="https://jasonwang.us/feeds/all.atom.xml" type="application/atom+xml" rel="alternate">atom feed</a></li>
+
+                                                        <li><a href="https://github.com/doku">github</a></li>
+                                                        <li><a href="https://www.linkedin.com/in/chunhaojasonwang/">linkedin</a></li>
+                                                        <li><a href="mailto:mail@jasonwang.us">email</a></li>
+                                        </ul>
+                                </div><!-- /.social -->
+                </section><!-- /#extras -->
+
+                <footer id="contentinfo" class="body">
+                        <address id="about" class="vcard body">
+                                Proudly powered by <a rel="nofollow" href="https://getpelican.com/">Pelican</a>, which takes great advantage of <a rel="nofollow" href="https://www.python.org/">Python</a>.
+                        </address><!-- /#about -->
+
+                        <p>The theme is by <a rel="nofollow" href="https://www.smashingmagazine.com/2009/08/designing-a-html-5-layout-from-scratch/">Smashing Magazine</a>, thanks!</p>
+                </footer><!-- /#contentinfo -->
+
+        </body>
+</html>
