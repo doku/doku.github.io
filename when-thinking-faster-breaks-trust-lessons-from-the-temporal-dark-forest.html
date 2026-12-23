@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+        <head>
+                        <meta charset="utf-8" />
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+                        <meta name="generator" content="Pelican" />
+                        <title>When Thinking Faster Breaks Trust: Lessons from the Temporal Dark Forest</title>
+                        <link rel="stylesheet" href="https://jasonwang.us/theme/css/main.css" />
+                                <link href="https://jasonwang.us/feeds/all.atom.xml" type="application/atom+xml" rel="alternate" title="Egresspathy Atom Feed" />
+    <meta name="description" content="Testing whether asynchronous cognitive speed creates the same coordination hazards as the classical Dark Forest—across 12,020 simulation episodes,..." />
+        </head>
+
+        <body id="index" class="home">
+                <header id="banner" class="body">
+                        <h1><a href="https://jasonwang.us/">Egresspathy <strong>A digital sanctuary for personal insights and technical experiments.</strong></a></h1>
+                        <nav><ul>
+                                                <li><a href="https://jasonwang.us/pages/about-me.html">About&nbsp;Me</a></li>
+                                                <li><a href="https://jasonwang.us/category/ai.html">AI</a></li>
+                                                <li class="active"><a href="https://jasonwang.us/category/blog.html">Blog</a></li>
+                                                <li><a href="https://jasonwang.us/category/curiosity.html">Curiosity</a></li>
+                                                <li><a href="https://jasonwang.us/category/ideas.html">Ideas</a></li>
+                                                <li><a href="https://jasonwang.us/category/projects.html">Projects</a></li>
+                                                <li><a href="https://jasonwang.us/category/review.html">Review</a></li>
+                        </ul></nav>
+                </header><!-- /#banner -->
+  <section id="content" class="body">
+    <article>
+      <header>
+        <h1 class="entry-title">
+          <a href="https://jasonwang.us/when-thinking-faster-breaks-trust-lessons-from-the-temporal-dark-forest.html" rel="bookmark"
+             title="Permalink to When Thinking Faster Breaks Trust: Lessons from the Temporal Dark Forest">When Thinking Faster Breaks Trust: Lessons from the Temporal Dark&nbsp;Forest</a></h1>
+      </header>
+
+      <div class="entry-content">
+<footer class="post-info">
+        <abbr class="published" title="2026-12-22T10:00:00+08:00">
+                Published: Tue 22 December 2026
+        </abbr>
+
+                <address class="vcard author">
+                        By                                 <a class="url fn" href="https://jasonwang.us/author/jason-wang.html">Jason Wang</a>
+                </address>
+        <p>In <a href="https://jasonwang.us/category/blog.html">Blog</a>.</p>
+<p>tags: <a href="https://jasonwang.us/tag/ai.html">AI</a> <a href="https://jasonwang.us/tag/game-theory.html">game-theory</a> <a href="https://jasonwang.us/tag/dark-forest.html">dark-forest</a> <a href="https://jasonwang.us/tag/simulation.html">simulation</a> <a href="https://jasonwang.us/tag/temporal-dark-forest.html">temporal-dark-forest</a> <a href="https://jasonwang.us/tag/liu-cixin.html">Liu-Cixin</a> </p>        
+</footer><!-- /.post-info -->        <h1>When Thinking Faster Breaks Trust: Lessons from the Temporal Dark&nbsp;Forest</h1>
+<p>By Jason&nbsp;Wang</p>
+<p>In Liu Cixin’s sci-fi classic <em>The Dark Forest</em>, two alien civilizations meet across the void of space. Neither wants war. Both might even be genuinely peaceful. Yet they still end up shooting&nbsp;first.</p>
+<p><strong>Listen to this&nbsp;post:</strong></p>
+<p><audio controls preload="none">
+  <source src="/media/temporal-dark-forest.mp3" type="audio/mpeg">
+  Your browser does not support the audio element.
+</audio></p>
+<p>The culprit isn’t malice—it’s <strong>waiting in the dark</strong>. Because light travels slowly across galaxies, a message asking “Are you friendly?” can take years or centuries to arrive. In that silence, a <strong>chain of distrust</strong> takes over: <em>I know I’m peaceful, but I can’t prove it to you. Even if you seem calm today, you might doubt me—or worry that I’ll doubt you—so you might attack first just to stay safe. Knowing that, my safest move is to strike&nbsp;first.</em></p>
+<p>I wanted to know if something similar could happen between <strong><span class="caps">AI</span> agents</strong>—not because they’re separated by light-years of space, but because they’re separated by <strong>thinking speed</strong>. I call this the <strong>Temporal Dark Forest</strong>: two AIs share the same room and take the exact same number of physical turns, except one reconsiders its strategy much faster than the&nbsp;other.</p>
+<h2>First, Checking the Classic&nbsp;Story</h2>
+<p>Before touching <span class="caps">AI</span> speed gaps, I built a simple simulation of the original <em>Three-Body Problem</em> scenario using pairs of strictly peaceful civilizations. Neither was programmed to be&nbsp;aggressive.</p>
+<p>Still, whenever messages arrived late and there was even a small chance the stranger might be hostile, <strong>at least one peaceful side fired preemptively 97% of the time</strong>, leaving only 12% mutual survival. Remove the communication delay, and preemptive strikes drop to <strong>0%</strong>. Remove the starting suspicion, and strikes also drop to <strong>0%</strong>. The chain of distrust alone is enough to turn peace into&nbsp;war.</p>
+<h2>Speed Alone Doesn’t Cause Conflict—Old News&nbsp;Does</h2>
+<p>Next, I moved to repeated trust games between <span class="caps">AI</span> agents—specifically a resource-constrained version of <strong>Stag Hunt</strong>, where cooperating gives both sides the best reward, playing it safe protects you from being burned, and if both play defensively at the same time they collide over a tight shared budget. (Earlier tests with Prisoner’s Dilemma turned out to be a misleading trap: cheating paid better even with total honesty, so conflict wasn’t driven by&nbsp;fear.)</p>
+<p>What came out was cleaner than I expected. <strong>Thinking faster is like a volume knob, not a&nbsp;weapon.</strong></p>
+<p><img alt="Figure 1" src="/media/temporal-dark-forest-fig1.png"></p>
+<p><em>Each row shows how old the other agent’s latest move is when it arrives; each column shows how much faster one side thinks. Blue means faster thinking helped; red means it&nbsp;hurt.</em></p>
+<ul>
+<li>
+<p><strong>When news is instant (top row):</strong> Faster thinking consistently helps—adding up to 3 percentage points more cooperation as the speed gap grows. With fresh information, extra brainpower finds trust&nbsp;faster.</p>
+</li>
+<li>
+<p><strong>The moment news is even one turn late (red band):</strong> The pattern flips sharply negative. One-turn-old news produces nearly a 12-point drop in cooperation when one side thinks 16 or 25 times faster. That same danger zone lingers all the way through six-turn&nbsp;delays.</p>
+</li>
+<li>
+<p><strong>When news is very old (bottom row):</strong> At a 12-turn delay, the penalty eases and turns slightly positive again. When information is only <em>slightly</em> stale, the fast agent mistakes outdated moves for current intent and overreacts. When information is <em>ancient</em>, both sides recognize they’re guessing and slow&nbsp;down.</p>
+</li>
+</ul>
+<p>Tracking what happened inside the agents’ heads confirmed the mechanism: with a two-turn lag, the fast agent changed strategies <strong>nearly twice as often</strong>, grew more confused about what its partner was doing, and dragged both sides into defensive play. Even more telling, in an asymmetric test where the <em>fast</em> agent got fresher news than the slow one, cooperation fell—whereas flipping it so the <em>slow</em> agent had fresher eyes made faster thinking <em>helpful</em>&nbsp;again.</p>
+<h2>When the Danger&nbsp;Disappears</h2>
+<p>To avoid overclaiming, I tried hard to break my own result—and found clear boundaries where a Temporal Dark Forest simply <strong>doesn’t</strong>&nbsp;happen:</p>
+<ul>
+<li>
+<p><strong>Small, gradual adjustments instead of big leaps:</strong> On finer strategy menus, or in continuous tests where agents can only nudge their strategy slightly each turn instead of slamming straight into full defense, the delay penalty vanished completely. Faster thinking helped at every&nbsp;delay.</p>
+</li>
+<li>
+<p><strong>Forgiving habits:</strong> When classic forgiving strategies (like generous tit-for-tat) were available, overall cooperation jumped past 90% even with lag, while rigid strategies like “win-stay, lose-shift” fell off a cliff the instant feedback lagged by a single&nbsp;turn.</p>
+</li>
+<li>
+<p><strong>Shorter memory and fuzzier boundaries:</strong> Stubborn agents that clung tightly to old evidence suffered the worst collapses. When agents forgot stale evidence faster, or perceived resource costs with a bit of everyday uncertainty, the sharp overreaction faded&nbsp;away.</p>
+</li>
+</ul>
+<h2>How to Fix It (Even in&nbsp;Networks)</h2>
+<p>If the core problem is fast overreaction to stale news, the fix shouldn’t require making agents equally slow—or forcing everyone to reveal everything all the&nbsp;time.</p>
+<p><img alt="Figure 2" src="/media/temporal-dark-forest-fig2.png"></p>
+<p><em>Below the dashed line, faster thinking hurts cooperation; above it, faster thinking helps. Occasional plan-sharing lifts delayed games right back above&nbsp;zero.</em></p>
+<p>With <strong>zero sharing</strong>, both the one-turn and two-turn delay lines sit underwater. Yet you don’t need total honesty—<strong>sharing plans just one out of every four turns</strong> lifts both delayed lines cleanly above zero and restores cooperation above&nbsp;80%.</p>
+<p>Even better, you can fix the problem <em>without</em> sharing plans at&nbsp;all:</p>
+<p><img alt="Figure 3" src="/media/temporal-dark-forest-fig3.png"></p>
+<p><em>Ranking every guardrail when feedback arrives two turns late. Thinking in calm bursts beats every other fix—including both sides thinking&nbsp;slowly.</em></p>
+<p>With no fix, mutual cooperation sat right around <strong>50%</strong>. The clear winner—beating even two agents thinking at the exact same speed—was <strong>thinking in calm bursts</strong>: giving the fast agent the exact same total thinking budget, just bunched into periodic deep reviews instead of twitching on every single turn. It jumped cooperation to <strong>80%</strong>, cut strategy switches by more than tenfold, and lifted the worst-case episodes dramatically. By contrast, a very short cooldown (forcing an agent to wait only two turns before switching again) actually <em>backfired</em> by trapping it inside a bad defensive&nbsp;jump.</p>
+<p>The same lesson held when I expanded from pairs to small networks of three and five agents. One twitchy fast agent dragged down cooperation even between neighbors it never directly interacted with—and switching just that one fast agent to calm bursts turned the entire network more cooperative than when everyone thought&nbsp;slowly.</p>
+<h2>The&nbsp;Takeaway</h2>
+<p>A Temporal Dark Forest isn’t inevitable, and intelligence speed by itself isn’t the enemy. Conflict erupts when <strong>four things line up at once</strong>: slightly outdated feedback, hidden current intent, sharp defensive stakes, and a fast agent allowed to take big, stubborn leaps based on old&nbsp;news.</p>
+<p>Give fast systems a calmer review cadence—or let them occasionally show their hand—and the dark forest clears right&nbsp;up.</p>
+<p><strong>Code, Data <span class="amp">&amp;</span> Full Paper:</strong> All simulations, unit tests, raw data, and vector plots are open-source and reproducible on <a href="https://github.com/doku/temporal-dark-forest">GitHub (doku/temporal-dark-forest)</a>.</p>
+<p>Read or download the full plain-language research paper (v3.0, by Jason Wang): <a href="https://github.com/doku/temporal-dark-forest/blob/main/docs/temporal_dark_forest_paper_v3.pdf">temporal_dark_forest_paper_v3.pdf</a>.</p>
+      </div><!-- /.entry-content -->
+
+    </article>
+  </section>
+                <section id="extras" class="body">
+                                <div class="blogroll">
+                                        <h2>links</h2>
+                                        <ul>
+                                                        <li><a href="https://getpelican.com/">Pelican</a></li>
+                                                        <li><a href="https://www.python.org/">Python.org</a></li>
+                                                        <li><a href="https://palletsprojects.com/p/jinja/">Jinja2</a></li>
+                                        </ul>
+                                </div><!-- /.blogroll -->
+                                <div class="social">
+                                        <h2>social</h2>
+                                        <ul>
+                                                        <li><a href="https://jasonwang.us/feeds/all.atom.xml" type="application/atom+xml" rel="alternate">atom feed</a></li>
+
+                                                        <li><a href="https://github.com/doku">github</a></li>
+                                                        <li><a href="https://www.linkedin.com/in/chunhaojasonwang/">linkedin</a></li>
+                                                        <li><a href="mailto:mail@jasonwang.us">email</a></li>
+                                        </ul>
+                                </div><!-- /.social -->
+                </section><!-- /#extras -->
+
+                <footer id="contentinfo" class="body">
+                        <address id="about" class="vcard body">
+                                Proudly powered by <a rel="nofollow" href="https://getpelican.com/">Pelican</a>, which takes great advantage of <a rel="nofollow" href="https://www.python.org/">Python</a>.
+                        </address><!-- /#about -->
+
+                        <p>The theme is by <a rel="nofollow" href="https://www.smashingmagazine.com/2009/08/designing-a-html-5-layout-from-scratch/">Smashing Magazine</a>, thanks!</p>
+                </footer><!-- /#contentinfo -->
+
+        </body>
+</html>
